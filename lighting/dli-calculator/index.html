@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>DLI Calculator | Grow Tools</title>
+  <meta name="description" content="Calculate Daily Light Integral (DLI), PPFD and lighting duration with this free plant lighting calculator.">
+
+  <style>
+    :root {
+      --cbx-bg: #0f0f0f0d;
+      --cbx-card: #ffffff;
+      --cbx-text: #111111;
+      --cbx-muted: #666666;
+      --cbx-brand: #2e7d32;
+      --cbx-brand-contrast: #ffffff;
+      --cbx-border: #e7e7e7;
+      --cbx-error: #b42318;
+      --cbx-error-bg: #fef3f2;
+      --cbx-radius: 14px;
+      --cbx-shadow: 0 8px 18px rgba(0,0,0,.08);
+      --cbx-gap: 14px;
+      --cbx-font: Arial, Helvetica, Tahoma, Verdana, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: transparent;
+      font-family: var(--cbx-font);
+      color: var(--cbx-text);
+      line-height: 1.5;
+    }
+
+    .cbx-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(12px, 3vw, 24px);
+    }
+
+    .cbx-card {
+      background: var(--cbx-card);
+      border: 1px solid var(--cbx-border);
+      border-radius: var(--cbx-radius);
+      box-shadow: var(--cbx-shadow);
+      padding: clamp(16px, 3vw, 28px);
+    }
+
+    .cbx-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .cbx-title {
+      font-size: clamp(20px, 2.4vw, 26px);
+      line-height: 1.2;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .cbx-sub {
+      font-size: 15px;
+      color: var(--cbx-muted);
+      margin: 0;
+    }
+
+    .cbx-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--cbx-gap);
+    }
+
+    @media (max-width: 640px) {
+      .cbx-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .cbx-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cbx-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cbx-input {
+      width: 100%;
+      border: 1px solid var(--cbx-border);
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.2;
+      background: #ffffff;
+      color: var(--cbx-text);
+    }
+
+    .cbx-input:focus {
+      outline: none;
+      border-color: var(--cbx-brand);
+      box-shadow: 0 0 0 3px #2e7d3230;
+    }
+
+    .cbx-input:disabled {
+      background: #f3f3f3;
+      color: #999999;
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
+    .cbx-row-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .cbx-button {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      background: var(--cbx-brand);
+      color: var(--cbx-brand-contrast);
+      font: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .04s ease, filter .15s ease;
+    }
+
+    .cbx-button:hover {
+      filter: brightness(1.05);
+    }
+
+    .cbx-button:focus-visible {
+      outline: 3px solid #2e7d3250;
+      outline-offset: 3px;
+    }
+
+    .cbx-button:active {
+      transform: translateY(1px);
+    }
+
+    .cbx-result {
+      padding: 14px;
+      background: var(--cbx-bg);
+      border: 1px dashed var(--cbx-border);
+      border-radius: 10px;
+      font-weight: 600;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+    }
+
+    .cbx-result.error {
+      color: var(--cbx-error);
+      background: var(--cbx-error-bg);
+      border-color: #fecdca;
+    }
+
+    .cbx-disclaimer {
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #856404;
+    }
+
+    .cbx-field[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="cbx-wrap">
+    <section class="cbx-card" aria-labelledby="cbx-title">
+
+      <header class="cbx-head">
+        <h1 class="cbx-title" id="cbx-title">
+          DLI Calculator
+        </h1>
+
+        <p class="cbx-sub">
+          Calculate DLI, PPFD or lighting duration quickly and easily.
+        </p>
+      </header>
+
+      <form class="cbx-form" id="calculator-form" novalidate>
+
+        <div class="cbx-field cbx-row-span-2">
+          <label for="calculation-type" class="cbx-label">
+            Calculation Type
+          </label>
+
+          <select
+            class="cbx-input"
+            id="calculation-type"
+          >
+            <option value="dli">Calculate DLI</option>
+            <option value="ppfd">Calculate PPFD</option>
+            <option value="hours">Calculate Lighting Duration</option>
+          </select>
+        </div>
+
+        <div class="cbx-field" id="ppfd-field">
+          <label for="ppfd" class="cbx-label">
+            PPFD (µmol/m²/s)
+          </label>
+
+          <input
+            class="cbx-input"
+            type="number"
+            id="ppfd"
+            placeholder="e.g. 600"
+            step="any"
+            min="0"
+            inputmode="decimal"
+            disabled
+          >
+        </div>
+
+        <div class="cbx-field" id="hours-field">
+          <label for="hours" class="cbx-label">
+            Lighting Duration (hours)
+          </label>
+
+          <input
+            class="cbx-input"
+            type="number"
+            id="hours"
+            placeholder="e.g. 12"
+            step="any"
+            min="0"
+            max="24"
+            inputmode="decimal"
+          >
+        </div>
+
+        <div class="cbx-field cbx-row-span-2" id="dli-field">
+          <label for="dli" class="cbx-label">
+            DLI (mol/m²/day)
+          </label>
+
+          <input
+            class="cbx-input"
+            type="number"
+            id="dli"
+            placeholder="e.g. 25.9"
+            step="any"
+            min="0"
+            inputmode="decimal"
+            disabled
+          >
+        </div>
+
+        <div class="cbx-row-span-2">
+          <button
+            class="cbx-button"
+            type="submit"
+          >
+            Calculate
+          </button>
+        </div>
+
+        <output
+          id="result"
+          class="cbx-result cbx-row-span-2"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          Your result will appear here.
+        </output>
+
+      </form>
+
+      <aside class="cbx-disclaimer">
+        <strong>Disclaimer:</strong>
+        The calculations and results provided by this tool may be
+        incomplete or inaccurate. All results are provided without
+        warranty. We accept no liability for the accuracy,
+        completeness or suitability of the information, or for any
+        resulting damage or consequential loss. Use this calculator
+        at your own risk.
+      </aside>
+
+    </section>
+  </main>
+
+  <script>
+    (() => {
+
+      "use strict";
+
+      const form = document.getElementById("calculator-form");
+      const typeSelect = document.getElementById("calculation-type");
+      const result = document.getElementById("result");
+
+      const fields = {
+        ppfd: document.getElementById("ppfd"),
+        hours: document.getElementById("hours"),
+        dli: document.getElementById("dli")
+      };
+
+      const fieldContainers = {
+        ppfd: document.getElementById("ppfd-field"),
+        hours: document.getElementById("hours-field"),
+        dli: document.getElementById("dli-field")
+      };
+
+      const fmt = (value, decimals = 2) => {
+        return Number(value).toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      };
+
+      function showResult(message, isError = false) {
+        result.textContent = message;
+        result.classList.toggle("error", isError);
+      }
+
+      function getInputValue(field, label) {
+
+        const rawValue = field.value.trim();
+
+        if (rawValue === "") {
+          throw new Error(`Please enter ${label}.`);
+        }
+
+        const value = Number(rawValue);
+
+        if (!Number.isFinite(value)) {
+          throw new Error(`Please enter a valid number for ${label}.`);
+        }
+
+        if (value < 0) {
+          throw new Error(`${label} cannot be negative.`);
+        }
+
+        return value;
+      }
+
+      function getLightingHours() {
+
+        const hours = getInputValue(
+          fields.hours,
+          "lighting duration"
+        );
+
+        if (hours <= 0) {
+          throw new Error("Lighting duration must be greater than 0 hours.");
+        }
+
+        if (hours > 24) {
+          throw new Error("Lighting duration cannot exceed 24 hours.");
+        }
+
+        return hours;
+      }
+
+      function calculate() {
+
+        const calculationType = typeSelect.value;
+
+        try {
+
+          let value;
+          let ppfd;
+          let dli;
+          let hours;
+
+          switch (calculationType) {
+
+            case "dli":
+
+              ppfd = getInputValue(fields.ppfd, "PPFD");
+              hours = getLightingHours();
+
+              value = ppfd * hours * 0.0036;
+
+              if (!Number.isFinite(value)) {
+                throw new Error("The result is outside the supported number range.");
+              }
+
+              showResult(
+                `DLI: ${fmt(value)} mol/m²/day`
+              );
+
+              break;
+
+            case "ppfd":
+
+              dli = getInputValue(fields.dli, "DLI");
+              hours = getLightingHours();
+
+              value = dli / (hours * 0.0036);
+
+              if (!Number.isFinite(value)) {
+                throw new Error("The result is outside the supported number range.");
+              }
+
+              showResult(
+                `PPFD: ${fmt(value)} µmol/m²/s`
+              );
+
+              break;
+
+            case "hours":
+
+              dli = getInputValue(fields.dli, "DLI");
+              ppfd = getInputValue(fields.ppfd, "PPFD");
+
+              if (ppfd <= 0) {
+                throw new Error("PPFD must be greater than 0.");
+              }
+
+              value = dli / (ppfd * 0.0036);
+
+              if (!Number.isFinite(value)) {
+                throw new Error("The result is outside the supported number range.");
+              }
+
+              if (value > 24) {
+                throw new Error(
+                  "The calculated lighting duration exceeds 24 hours per day. Please check your values."
+                );
+              }
+
+              showResult(
+                `Lighting Duration: ${fmt(value)} hours`
+              );
+
+              break;
+
+            default:
+
+              throw new Error("Please select a valid calculation type.");
+
+          }
+
+        } catch (error) {
+
+          showResult(error.message, true);
+
+        }
+
+      }
+
+      function updateMode() {
+
+        const type = typeSelect.value;
+
+        Object.keys(fields).forEach(key => {
+
+          const isDisabled = (
+            (type === "dli" && key === "dli") ||
+            (type === "ppfd" && key === "ppfd") ||
+            (type === "hours" && key === "hours")
+          );
+
+          fields[key].disabled = isDisabled;
+          fieldContainers[key].hidden = isDisabled;
+
+        });
+
+        showResult("Enter your values and click Calculate.");
+
+      }
+
+      typeSelect.addEventListener("change", updateMode);
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        calculate();
+      });
+
+      updateMode();
+
+    })();
+  </script>
+
+</body>
+</html>
