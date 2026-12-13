@@ -7,7 +7,7 @@
 The project is developed by **DIY-Marius** and brings together tools from:
 
 - [Cannabis-Beleuchtung.de](https://cannabis-beleuchtung.de)
-- Growbox-selber-bauen.de
+- [Growbox-selber-bauen.de](https://growbox-selber-bauen.de)
 
 Our goal is to provide useful, accessible and easy-to-use calculators for growers, indoor gardeners and anyone interested in plant lighting technology.
 
