@@ -1,0 +1,828 @@
+
+<!-- Grow Exhaust Fan Calculator | Grow Tools -->
+<div id="cb-abluft-rechner">
+
+  <style>
+    #cb-abluft-rechner {
+      --cb-green: #2e7d32;
+      --cb-text: #222;
+      --cb-muted: #666;
+      --cb-border: #e5e5e5;
+      max-width: 860px;
+      margin: 24px auto;
+      padding: 20px;
+      border: 1px solid var(--cb-border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--cb-text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    #cb-abluft-rechner *,
+    #cb-abluft-rechner *::before,
+    #cb-abluft-rechner *::after {
+      box-sizing: border-box;
+    }
+
+    #cb-abluft-rechner h2 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    #cb-abluft-rechner h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    #cb-abluft-rechner .cb-intro {
+      margin: 0 0 20px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    #cb-abluft-rechner .cb-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    #cb-abluft-rechner .cb-card {
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid #eaeaea;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    #cb-abluft-rechner .cb-col-6 {
+      grid-column: span 6;
+    }
+
+    #cb-abluft-rechner .cb-col-12 {
+      grid-column: span 12;
+    }
+
+    #cb-abluft-rechner .cb-field {
+      min-width: 0;
+    }
+
+    #cb-abluft-rechner label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #cb-abluft-rechner input[type="number"],
+    #cb-abluft-rechner select {
+      width: 100%;
+      min-width: 0;
+      min-height: 43px;
+      padding: 10px;
+      border: 1px solid #d5d5d5;
+      border-radius: 8px;
+      background: #fff;
+      color: #222;
+      font: inherit;
+      font-size: 16px;
+    }
+
+    #cb-abluft-rechner input:focus,
+    #cb-abluft-rechner select:focus {
+      outline: 2px solid #2e7d3260;
+      outline-offset: 2px;
+      border-color: var(--cb-green);
+    }
+
+    #cb-abluft-rechner .cb-muted {
+      margin-top: 6px;
+      color: var(--cb-muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    #cb-abluft-rechner .cb-dimensions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    #cb-abluft-rechner .cb-result {
+      border: 1px solid #dcebdd;
+      background: #f7fbf7;
+    }
+
+    #cb-abluft-rechner .cb-main-result {
+      margin: 12px 0;
+      padding: 15px;
+      border-radius: 9px;
+      background: #eaf4ea;
+      text-align: center;
+    }
+
+    #cb-abluft-rechner .cb-main-result strong {
+      display: block;
+      margin-top: 4px;
+      color: #246b29;
+      font-size: clamp(25px, 5vw, 34px);
+      line-height: 1.25;
+    }
+
+    #cb-abluft-rechner .cb-main-result span {
+      color: #456b47;
+      font-size: 13px;
+    }
+
+    #cb-abluft-rechner .cb-values {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 12px;
+      margin: 0;
+    }
+
+    #cb-abluft-rechner .cb-values dt,
+    #cb-abluft-rechner .cb-values dd {
+      margin: 0;
+      padding: 9px 0;
+      border-bottom: 1px dashed #dedede;
+      font-size: 14px;
+    }
+
+    #cb-abluft-rechner .cb-values dd {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    #cb-abluft-rechner .cb-info {
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid #e5e5e5;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #cb-abluft-rechner .cb-info strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    #cb-abluft-rechner .cb-notes {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      font-size: 13px;
+    }
+
+    #cb-abluft-rechner .cb-notes li {
+      margin: 5px 0;
+    }
+
+    #cb-abluft-rechner .cb-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    #cb-abluft-rechner button {
+      min-height: 43px;
+      padding: 10px 15px;
+      border: 1px solid var(--cb-green);
+      border-radius: 8px;
+      background: var(--cb-green);
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    #cb-abluft-rechner button.cb-secondary {
+      border-color: #ccc;
+      background: #fff;
+      color: #333;
+    }
+
+    #cb-abluft-rechner button:hover {
+      filter: brightness(.96);
+    }
+
+    #cb-abluft-rechner button:focus-visible {
+      outline: 3px solid #2e7d3260;
+      outline-offset: 3px;
+    }
+
+    #cb-abluft-rechner .cb-error {
+      display: none;
+      margin-top: 12px;
+      padding: 11px;
+      border: 1px solid #f3c5c2;
+      border-radius: 8px;
+      background: #fff1f0;
+      color: #a32118;
+      font-size: 13px;
+    }
+
+    #cb-abluft-rechner .cb-disclaimer {
+      margin-top: 16px;
+      padding: 13px;
+      border: 1px solid #eadcae;
+      border-radius: 8px;
+      background: #fff9e8;
+      color: #6f5b25;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 640px) {
+      #cb-abluft-rechner {
+        padding: 14px;
+      }
+
+      #cb-abluft-rechner .cb-col-6 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #cb-abluft-rechner .cb-dimensions {
+        grid-template-columns: 1fr;
+      }
+
+      #cb-abluft-rechner .cb-values {
+        gap: 0 7px;
+      }
+
+      #cb-abluft-rechner .cb-values dt,
+      #cb-abluft-rechner .cb-values dd {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <h2>Grow Exhaust Fan Calculator: How Much Ventilation Does Your Grow Tent Need?</h2>
+
+  <p class="cb-intro">
+    Calculate the required exhaust airflow for your grow tent based on
+    its internal volume, the desired air exchange rate and heat output.
+    The calculator compares air exchange requirements with heat removal
+    requirements and recommends a planning airflow and suitable duct diameter.
+  </p>
+
+  <p class="cb-muted">
+    Looking for the German version?
+    <a href="https://www.growbox-selber-bauen.de/growbox-abluft"
+       target="_blank" rel="noopener noreferrer">
+      Visit the original Grow Exhaust Calculator at Growbox-selber-bauen.de.
+    </a>
+  </p>
+
+  <div class="cb-grid">
+
+    <section class="cb-card cb-col-6">
+      <h3>1. Grow Tent Dimensions</h3>
+
+      <div class="cb-dimensions">
+        <div class="cb-field">
+          <label for="cb-ab-l">Length (cm)</label>
+          <input id="cb-ab-l" type="number" min="20" max="1000"
+                 step="1" value="120">
+        </div>
+
+        <div class="cb-field">
+          <label for="cb-ab-b">Width (cm)</label>
+          <input id="cb-ab-b" type="number" min="20" max="1000"
+                 step="1" value="120">
+        </div>
+
+        <div class="cb-field">
+          <label for="cb-ab-h">Height (cm)</label>
+          <input id="cb-ab-h" type="number" min="20" max="1000"
+                 step="1" value="200">
+        </div>
+      </div>
+
+      <div class="cb-muted">
+        Use the internal dimensions of your grow tent. The calculator
+        uses these measurements to determine its air volume.
+      </div>
+    </section>
+
+    <section class="cb-card cb-col-6">
+      <h3>2. Desired Air Exchange Rate</h3>
+
+      <div class="cb-field">
+        <label for="cb-ab-interval">Air exchange interval</label>
+        <select id="cb-ab-interval">
+          <option value="3">Once every 3 minutes</option>
+          <option value="2" selected>Once every 2 minutes</option>
+          <option value="1">Once every minute</option>
+        </select>
+      </div>
+
+      <div class="cb-muted">
+        This corresponds to 20, 30 or 60 complete air changes per hour.
+        These are planning guidelines, not universal minimum requirements.
+      </div>
+    </section>
+
+    <section class="cb-card cb-col-6">
+      <h3>3. Heat Output</h3>
+
+      <div class="cb-field">
+        <label for="cb-ab-watt">
+          Electrical heat input in the ventilated space (watts)
+        </label>
+        <input id="cb-ab-watt" type="number" min="0" max="100000"
+               step="1" value="400">
+      </div>
+
+      <div class="cb-muted">
+        Enter the total electrical power consumption of equipment
+        that releases heat into the ventilated space. This includes
+        grow lights and, where applicable, other electrical equipment.
+      </div>
+    </section>
+
+    <section class="cb-card cb-col-6">
+      <h3>4. Temperature</h3>
+
+      <div class="cb-grid">
+        <div class="cb-field cb-col-6">
+          <label for="cb-ab-inlet">Intake air temperature (°C)</label>
+          <input id="cb-ab-inlet" type="number" min="-20" max="60"
+                 step="0.5" value="22">
+        </div>
+
+        <div class="cb-field cb-col-6">
+          <label for="cb-ab-target">Maximum tent temperature (°C)</label>
+          <input id="cb-ab-target" type="number" min="-19" max="70"
+                 step="0.5" value="28">
+        </div>
+      </div>
+
+      <div class="cb-muted">
+        The difference between intake air temperature and the desired
+        tent temperature determines how much heat the exhaust air needs
+        to remove. A temperature difference of at least 1 °C is required.
+      </div>
+    </section>
+
+    <section class="cb-card cb-col-12">
+      <h3>5. Duct Sizing</h3>
+
+      <div class="cb-field">
+        <label for="cb-ab-mode">Preferred operating mode</label>
+        <select id="cb-ab-mode">
+          <option value="4">
+            Compact setup (max. 4 m/s)
+          </option>
+          <option value="2.5" selected>
+            Quiet operation (max. 2.5 m/s)
+          </option>
+        </select>
+      </div>
+
+      <div class="cb-muted">
+        Lower air velocity requires a larger duct diameter. This can
+        help reduce airflow noise, but does not replace a complete
+        acoustic design.
+      </div>
+    </section>
+
+    <section class="cb-card cb-col-12 cb-result">
+      <h3>Your Results</h3>
+
+      <div class="cb-main-result">
+        <span>Recommended planning airflow including 25% reserve</span>
+        <strong id="cb-ab-recommendation" aria-live="polite">–</strong>
+      </div>
+
+      <dl class="cb-values" aria-live="polite" aria-atomic="true">
+
+        <dt>Grow tent volume</dt>
+        <dd id="cb-ab-volume">–</dd>
+
+        <dt>Airflow based on air exchange</dt>
+        <dd id="cb-ab-air">–</dd>
+
+        <dt>Airflow required for heat removal</dt>
+        <dd id="cb-ab-heat">–</dd>
+
+        <dt>Required baseline airflow</dt>
+        <dd id="cb-ab-base">–</dd>
+
+        <dt>Planning reserve</dt>
+        <dd id="cb-ab-reserve">25%</dd>
+
+        <dt>Planning airflow including reserve</dt>
+        <dd id="cb-ab-total">–</dd>
+
+        <dt>Recommended duct diameter</dt>
+        <dd id="cb-ab-diameter">–</dd>
+
+        <dt>Air velocity inside the duct</dt>
+        <dd id="cb-ab-velocity">–</dd>
+
+      </dl>
+
+      <div class="cb-info">
+        <strong>How to interpret the result</strong>
+        The baseline airflow is the higher of the air exchange
+        requirement and the heat removal requirement. An additional
+        25% is added as a general planning allowance for further
+        exhaust system design.
+      </div>
+
+      <div class="cb-info">
+        <strong>Important when choosing an exhaust fan</strong>
+        The recommended planning airflow is not necessarily the actual
+        airflow a fan will deliver once installed. Carbon filters,
+        ducting, bends and silencers create pressure losses. Check the
+        fan performance curve and the airflow available at the expected
+        static pressure.
+      </div>
+
+      <ul class="cb-notes" id="cb-ab-notes" aria-live="polite">
+        <li>Results will update automatically when you change the inputs.</li>
+      </ul>
+
+      <div class="cb-error" id="cb-ab-error" role="alert"></div>
+
+      <div class="cb-actions">
+        <button type="button" id="cb-ab-calculate">
+          Recalculate
+        </button>
+
+        <button type="button" class="cb-secondary" id="cb-ab-reset">
+          Reset
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="cb-disclaimer">
+    <strong>Disclaimer:</strong>
+    This calculator provides simplified technical guidance and does
+    not replace individual ventilation system design. The heat
+    calculation assumes that all entered electrical power is released
+    as heat within the ventilated space. The 25% planning reserve is
+    a general allowance and does not represent a calculated pressure
+    drop. Duct sizing is based only on the selected air velocity and
+    does not account for the actual pressure losses of the system.
+    Check manufacturer specifications, especially the fan performance
+    curve, before purchasing equipment. The fan and carbon filter must
+    be properly matched. No guarantee is given for the calculated results.
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const root = document.getElementById("cb-abluft-rechner");
+
+  if (!root || root.dataset.initialized === "true") {
+    return;
+  }
+
+  root.dataset.initialized = "true";
+
+  const $ = (id) => root.querySelector("#" + id);
+
+  // Available standard duct diameters in mm
+  const standardDiameters = [
+    100, 125, 150, 160, 180, 200, 250, 315, 355, 400
+  ];
+
+  // General planning reserve
+  const reserveFactor = 1.25;
+
+  function numberValue(id) {
+    const field = $(id);
+    const value = Number(field.value);
+
+    if (field.value.trim() === "" || !Number.isFinite(value)) {
+      throw new Error("Please check all input fields.");
+    }
+
+    return value;
+  }
+
+  function formatNumber(value, decimals = 1) {
+    return value.toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals
+    });
+  }
+
+  // Round up to the next 5 m³/h
+  function formatRate(value) {
+    return Math.ceil(value / 5) * 5;
+  }
+
+  function formatFlow(value) {
+    return formatRate(value).toLocaleString("en-US") + " m³/h";
+  }
+
+  function setText(id, value) {
+    $(id).textContent = value;
+  }
+
+  // Clear all result fields when inputs are invalid
+  function clearResults() {
+    [
+      "cb-ab-volume",
+      "cb-ab-air",
+      "cb-ab-heat",
+      "cb-ab-base",
+      "cb-ab-total",
+      "cb-ab-diameter",
+      "cb-ab-velocity",
+      "cb-ab-recommendation"
+    ].forEach((id) => setText(id, "–"));
+
+    const list = $("cb-ab-notes");
+    list.replaceChildren();
+
+    const item = document.createElement("li");
+    item.textContent = "Please correct your inputs.";
+    list.appendChild(item);
+  }
+
+  function validateInputs(data) {
+    if (
+      data.length < 20 || data.length > 1000 ||
+      data.width < 20 || data.width > 1000 ||
+      data.height < 20 || data.height > 1000
+    ) {
+      throw new Error(
+        "Each tent dimension must be between 20 and 1,000 cm."
+      );
+    }
+
+    if (data.watt < 0 || data.watt > 100000) {
+      throw new Error(
+        "Heat input must be between 0 and 100,000 watts."
+      );
+    }
+
+    if (
+      data.inlet < -20 || data.inlet > 60 ||
+      data.target < -19 || data.target > 70
+    ) {
+      throw new Error("Please enter realistic temperatures.");
+    }
+
+    if (data.target - data.inlet < 1) {
+      throw new Error(
+        "The desired tent temperature must be at least 1 °C higher than the intake air temperature."
+      );
+    }
+
+    if (![1, 2, 3].includes(data.interval)) {
+      throw new Error("Please select a valid air exchange interval.");
+    }
+
+    if (![2.5, 4].includes(data.velocity)) {
+      throw new Error("Please select a valid duct sizing option.");
+    }
+  }
+
+  // Select duct diameter based on the planning airflow
+  function diameterForFlow(flow, maxVelocity) {
+    const flowM3s = flow / 3600;
+
+    for (const diameter of standardDiameters) {
+      const radius = diameter / 2000;
+      const area = Math.PI * radius * radius;
+      const velocity = flowM3s / area;
+
+      if (velocity <= maxVelocity) {
+        return {
+          diameter: diameter,
+          velocity: velocity
+        };
+      }
+    }
+
+    return {
+      diameter: null,
+      velocity: null
+    };
+  }
+
+  function updateNotes(data, values, diameter) {
+    const notes = [];
+
+    if (values.heatFlow > values.airFlow) {
+      notes.push(
+        "Heat removal determines the required baseline airflow."
+      );
+    } else {
+      notes.push(
+        "The selected air exchange rate determines the required baseline airflow."
+      );
+    }
+
+    if (data.watt === 0) {
+      notes.push(
+        "No heat input was entered. Heat removal was therefore calculated as 0 m³/h."
+      );
+    }
+
+    if (data.target - data.inlet <= 3) {
+      notes.push(
+        "The temperature difference is small. This significantly increases the calculated airflow requirement."
+      );
+    }
+
+    if (data.inlet >= 27) {
+      notes.push(
+        "The intake air is already relatively warm. Check whether the desired tent temperature can be achieved under these conditions."
+      );
+    }
+
+    if (diameter.diameter === null) {
+      notes.push(
+        "The calculated airflow is too high for the available duct sizes. A larger duct diameter needs to be considered."
+      );
+    } else if (diameter.diameter >= 250) {
+      notes.push(
+        "The recommended duct diameter is relatively large. Check that you have enough space for the exhaust duct."
+      );
+    }
+
+    if (data.velocity === 2.5) {
+      notes.push(
+        "The quiet sizing option uses a lower target air velocity. This can help reduce airflow noise."
+      );
+    }
+
+    notes.push(
+      "The planning reserve does not replace checking the actual operating point using the fan performance curve."
+    );
+
+    const list = $("cb-ab-notes");
+    list.replaceChildren();
+
+    notes.forEach((note) => {
+      const item = document.createElement("li");
+      item.textContent = note;
+      list.appendChild(item);
+    });
+  }
+
+  function calculate() {
+    const errorBox = $("cb-ab-error");
+
+    errorBox.style.display = "none";
+    errorBox.textContent = "";
+
+    try {
+      const data = {
+        length: numberValue("cb-ab-l"),
+        width: numberValue("cb-ab-b"),
+        height: numberValue("cb-ab-h"),
+        interval: numberValue("cb-ab-interval"),
+        watt: numberValue("cb-ab-watt"),
+        inlet: numberValue("cb-ab-inlet"),
+        target: numberValue("cb-ab-target"),
+        velocity: numberValue("cb-ab-mode")
+      };
+
+      validateInputs(data);
+
+      // Tent volume in m³
+      const volume =
+        (data.length / 100) *
+        (data.width / 100) *
+        (data.height / 100);
+
+      // Air exchange:
+      // Volume × (60 / exchange interval)
+      const airFlow =
+        volume * (60 / data.interval);
+
+      // Temperature difference
+      const temperatureDifference =
+        data.target - data.inlet;
+
+      // Simplified sensible heat removal:
+      // Q = P / (0.34 × temperature difference)
+      const heatFlow =
+        data.watt / (0.34 * temperatureDifference);
+
+      // The higher of the two values determines the baseline
+      const baseFlow = Math.max(airFlow, heatFlow);
+
+      // Additional general planning reserve
+      const recommendedFlow =
+        baseFlow * reserveFactor;
+
+      // Duct sizing
+      const diameter = diameterForFlow(
+        recommendedFlow,
+        data.velocity
+      );
+
+      // Display results
+      setText(
+        "cb-ab-volume",
+        formatNumber(volume, 2) + " m³"
+      );
+
+      setText("cb-ab-air", formatFlow(airFlow));
+      setText("cb-ab-heat", formatFlow(heatFlow));
+      setText("cb-ab-base", formatFlow(baseFlow));
+      setText("cb-ab-reserve", "+25%");
+      setText("cb-ab-total", formatFlow(recommendedFlow));
+
+      setText(
+        "cb-ab-recommendation",
+        formatFlow(recommendedFlow)
+      );
+
+      if (diameter.diameter !== null) {
+        setText(
+          "cb-ab-diameter",
+          "Ø " + diameter.diameter + " mm"
+        );
+
+        setText(
+          "cb-ab-velocity",
+          formatNumber(diameter.velocity, 2) + " m/s"
+        );
+      } else {
+        setText(
+          "cb-ab-diameter",
+          "Larger than Ø 400 mm"
+        );
+
+        setText(
+          "cb-ab-velocity",
+          "Not available"
+        );
+      }
+
+      updateNotes(
+        data,
+        {
+          airFlow: airFlow,
+          heatFlow: heatFlow
+        },
+        diameter
+      );
+
+    } catch (error) {
+      clearResults();
+
+      errorBox.textContent = error.message;
+      errorBox.style.display = "block";
+    }
+  }
+
+  function reset() {
+    $("cb-ab-l").value = 120;
+    $("cb-ab-b").value = 120;
+    $("cb-ab-h").value = 200;
+
+    $("cb-ab-interval").value = "2";
+
+    $("cb-ab-watt").value = 400;
+    $("cb-ab-inlet").value = 22;
+    $("cb-ab-target").value = 28;
+
+    $("cb-ab-mode").value = "2.5";
+
+    calculate();
+  }
+
+  // Recalculate automatically when inputs change
+  [
+    "cb-ab-l",
+    "cb-ab-b",
+    "cb-ab-h",
+    "cb-ab-interval",
+    "cb-ab-watt",
+    "cb-ab-inlet",
+    "cb-ab-target",
+    "cb-ab-mode"
+  ].forEach((id) => {
+    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("change", calculate);
+  });
+
+  $("cb-ab-calculate").addEventListener("click", calculate);
+  $("cb-ab-reset").addEventListener("click", reset);
+
+  // Initial calculation
+  calculate();
+
+})();
+</script>
