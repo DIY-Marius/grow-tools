@@ -27,7 +27,7 @@ Our goal is to provide useful, accessible and easy-to-use calculators for grower
 
 | Tool | Description | Status |
 |---|---|---|
-| Exhaust Air Calculator | Calculate the required ventilation capacity for grow rooms | Planned |
+| Exhaust Air Calculator | Calculate the required ventilation capacity for grow rooms | Available |
 
 ### Energy & Other Calculators
 
@@ -85,6 +85,78 @@ Formula:
 - English interface
 - Runs directly in a modern web browser
 
+---
+
+## Grow Exhaust Air Calculator
+
+The **Grow Exhaust Air Calculator** helps estimate the ventilation capacity required for a grow tent or grow room.
+
+**[Open the English Grow Exhaust Air Calculator](https://diy-marius.github.io/grow-tools/ventilation/exhaust-calculator/)**
+
+**[Visit the original German Grow Exhaust Calculator at Growbox-selber-bauen.de](https://www.growbox-selber-bauen.de/growbox-abluft)**
+
+The calculator considers several factors:
+
+- Grow tent dimensions and internal air volume
+- Desired air exchange rate
+- Electrical heat input
+- Intake air temperature
+- Desired maximum tent temperature
+- Preferred duct air velocity
+
+### Calculation Method
+
+The calculator determines two separate airflow requirements.
+
+**1. Air Exchange Requirement**
+
+The required airflow is calculated from the grow tent volume and the selected air exchange interval.
+
+`Airflow = Tent Volume × (60 / Exchange Interval in Minutes)`
+
+The available planning options correspond to:
+
+- Every 3 minutes: 20 air changes per hour
+- Every 2 minutes: 30 air changes per hour
+- Every minute: 60 air changes per hour
+
+**2. Heat Removal Requirement**
+
+The airflow required to remove heat is estimated using the electrical heat input and the temperature difference between intake air and the grow room.
+
+`Airflow = Heat Input / (0.34 × Temperature Difference)`
+
+The result is expressed in m³/h.
+
+**3. Recommended Planning Airflow**
+
+The higher of the two calculated airflow requirements is used as the baseline.
+
+An additional 25% planning allowance is applied:
+
+`Planning Airflow = Baseline Airflow × 1.25`
+
+### Duct Sizing
+
+The calculator also estimates a suitable duct diameter based on the selected maximum air velocity.
+
+Two operating modes are available:
+
+- Compact setup: maximum 4 m/s
+- Quiet operation: maximum 2.5 m/s
+
+The duct recommendation is a simplified estimate based on airflow velocity. Actual system pressure losses must be considered separately when selecting an exhaust fan.
+
+### Important Notes
+
+The calculator assumes that all entered electrical power is released as heat within the ventilated space.
+
+The 25% planning allowance is a general estimate and does not replace a pressure loss calculation.
+
+Actual fan performance depends on the complete ventilation system, including carbon filters, ducting, bends and silencers. Always check the manufacturer's fan performance curve.
+
+---
+
 ## Project Structure
 
 ```text
@@ -99,7 +171,8 @@ grow-tools/
 │   └── watt-per-m2/
 │
 ├── ventilation/
-│   └── exhaust-air-calculator/
+│   └── exhaust-calculator/
+│       └── index.html
 │
 ├── energy/
 │   └── electricity-cost-calculator/
