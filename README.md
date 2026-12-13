@@ -1,5 +1,6 @@
 
 # Grow Tools
+
 ### Practical Calculators for Indoor Gardening & Plant Lighting
 
 **Grow Tools** is a collection of practical, browser-based calculators designed to make technical calculations for indoor gardening, plant lighting and grow room equipment easier.
@@ -39,6 +40,10 @@ Our goal is to provide useful, accessible and easy-to-use calculators for grower
 ## DLI Calculator
 
 The first tool in this collection is the **DLI Calculator**.
+
+**[Open the English DLI Calculator](https://diy-marius.github.io/grow-tools/lighting/dli-calculator/)**
+
+**[Visit the original German DLI Calculator at Cannabis-Beleuchtung.de](https://www.cannabis-beleuchtung.de/rechner/dli)**
 
 It provides three calculation modes:
 
