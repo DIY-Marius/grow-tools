@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate DLI, lighting duration, estimated PPFD and required grow light power with this free PPFD calculator.">
+  <title>PPFD Calculator – DLI, Light Output & Wattage</title>
+
+  <style>
+    :root {
+      --bg: #0f0f0f0d;
+      --card: #ffffff;
+      --text: #111111;
+      --muted: #666666;
+      --brand: #2e7d32;
+      --brand-dark: #256528;
+      --border: #e7e7e7;
+      --radius: 14px;
+      --shadow: 0 8px 18px rgba(0,0,0,.08);
+      --gap: 14px;
+      --font: Arial, Helvetica, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+    }
+
+    .ppfd-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(12px, 3vw, 24px);
+    }
+
+    .ppfd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(16px, 3vw, 28px);
+    }
+
+    .ppfd-header {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 20px;
+    }
+
+    .ppfd-title {
+      margin: 0;
+      font-size: clamp(21px, 2.5vw, 27px);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .ppfd-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .ppfd-original {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .ppfd-original a {
+      color: var(--brand);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .ppfd-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+    }
+
+    @media (max-width: 640px) {
+      .ppfd-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ppfd-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .ppfd-label {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.3;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px #2e7d3230;
+    }
+
+    input:disabled,
+    select:disabled {
+      background: #f5f5f5;
+      color: #888888;
+    }
+
+    .ppfd-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .ppfd-mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ppfd-mode-button {
+      width: auto;
+      flex: 1 1 180px;
+      min-height: 46px;
+      padding: 11px 14px;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .ppfd-mode-button:hover {
+      border-color: var(--brand);
+    }
+
+    .ppfd-mode-button.active {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    .ppfd-mode-button:focus-visible,
+    .ppfd-button:focus-visible {
+      outline: 3px solid #2e7d3250;
+      outline-offset: 2px;
+    }
+
+    .ppfd-button {
+      background: var(--brand);
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter .15s ease, transform .04s ease;
+    }
+
+    .ppfd-button:hover {
+      background: var(--brand-dark);
+    }
+
+    .ppfd-button:active {
+      transform: translateY(1px);
+    }
+
+    .ppfd-help {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .ppfd-result {
+      display: block;
+      min-height: 58px;
+      padding: 15px;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .ppfd-result strong {
+      display: block;
+      font-size: 19px;
+      line-height: 1.4;
+    }
+
+    .ppfd-result .secondary {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .ppfd-result .result-note {
+      display: block;
+      margin-top: 9px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .ppfd-disclaimer {
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-radius: 10px;
+      color: #856404;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .ppfd-hidden {
+      display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="ppfd-wrap">
+    <section class="ppfd-card" aria-labelledby="ppfd-title">
+
+      <header class="ppfd-header">
+        <h1 class="ppfd-title" id="ppfd-title">
+          PPFD Calculator
+        </h1>
+
+        <p class="ppfd-intro">
+          Calculate DLI and lighting duration, estimate PPFD from your
+          grow light specifications, or determine the required light
+          power for your growing area.
+        </p>
+
+        <p class="ppfd-original">
+          Looking for the German version?
+          <a href="https://www.cannabis-beleuchtung.de/par-ppfd"
+             target="_blank"
+             rel="noopener noreferrer">
+            Visit the original PPFD, PPF &amp; PAR guide and calculator
+            at Cannabis-Beleuchtung.de.
+          </a>
+        </p>
+      </header>
+
+      <div class="ppfd-form">
+
+        <!-- Main calculation mode -->
+
+        <div class="ppfd-field ppfd-span-2">
+          <span class="ppfd-label" id="mode-label">
+            What would you like to calculate?
+          </span>
+
+          <div class="ppfd-mode-buttons"
+               role="group"
+               aria-labelledby="mode-label">
+
+            <button type="button"
+                    class="ppfd-mode-button active"
+                    data-mode="dli"
+                    aria-pressed="true">
+              PPFD &amp; DLI
+            </button>
+
+            <button type="button"
+                    class="ppfd-mode-button"
+                    data-mode="estimate"
+                    aria-pressed="false">
+              Estimate PPFD from light power
+            </button>
+
+            <button type="button"
+                    class="ppfd-mode-button"
+                    data-mode="watt"
+                    aria-pressed="false">
+              Required light power
+            </button>
+          </div>
+        </div>
+
+        <!-- DLI and PPFD panel -->
+
+        <div id="dliPanel"
+             class="ppfd-form ppfd-span-2">
+
+          <div class="ppfd-field ppfd-span-2">
+            <label for="dliMode" class="ppfd-label">
+              Calculation
+            </label>
+
+            <select id="dliMode">
+              <option value="dli">
+                Calculate DLI from PPFD and lighting time
+              </option>
+              <option value="hours">
+                Calculate lighting time from PPFD and target DLI
+              </option>
+            </select>
+          </div>
+
+          <div class="ppfd-field">
+            <label for="dliPpfd" class="ppfd-label">
+              PPFD (µmol/m²/s)
+            </label>
+            <input id="dliPpfd"
+                   type="number"
+                   min="0.1"
+                   step="any"
+                   value="600"
+                   placeholder="e.g. 600">
+          </div>
+
+          <div class="ppfd-field" id="dliHoursField">
+            <label for="dliHours" class="ppfd-label">
+              Lighting time (hours)
+            </label>
+            <input id="dliHours"
+                   type="number"
+                   min="0.1"
+                   max="24"
+                   step="any"
+                   value="18">
+          </div>
+
+          <div class="ppfd-field ppfd-hidden" id="targetDliField">
+            <label for="targetDli" class="ppfd-label">
+              Target DLI (mol/m²/day)
+            </label>
+            <input id="targetDli"
+                   type="number"
+                   min="0.1"
+                   step="any"
+                   value="30">
+          </div>
+
+          <div class="ppfd-field ppfd-span-2">
+            <label for="phaseDli" class="ppfd-label">
+              Cannabis growth phase (optional)
+            </label>
+
+            <select id="phaseDli">
+              <option value="">No phase selected</option>
+              <option value="seedling">
+                Seedling (10–16 mol/m²/day)
+              </option>
+              <option value="veg">
+                Vegetative growth (20–40 mol/m²/day)
+              </option>
+              <option value="flower">
+                Flowering (30–50 mol/m²/day)
+              </option>
+            </select>
+
+            <p class="ppfd-help">
+              Selecting a phase automatically sets the midpoint of
+              its DLI range as the target. You can then adjust it.
+            </p>
+          </div>
+        </div>
+
+        <!-- Estimate PPFD panel -->
+
+        <div id="estimatePanel"
+             class="ppfd-form ppfd-span-2 ppfd-hidden">
+
+          <div class="ppfd-field">
+            <label for="lampWatts" class="ppfd-label">
+              Power consumption per light (W)
+            </label>
+            <input id="lampWatts"
+                   type="number"
+                   min="0.1"
+                   step="any"
+                   value="300">
+          </div>
+
+          <div class="ppfd-field">
+            <label for="lampCount" class="ppfd-label">
+              Number of lights
+            </label>
+            <input id="lampCount"
+                   type="number"
+                   min="1"
+                   step="1"
+                   value="1">
+          </div>
+
+          <div class="ppfd-field">
+            <label for="ppe" class="ppfd-label">
+              Fixture efficacy (µmol/J)
+            </label>
+            <input id="ppe"
+                   type="number"
+                   min="0.01"
+                   step="any"
+                   value="2.5">
+            <p class="ppfd-help">
+              Use the PPE value of the complete fixture from its
+              specifications, not the efficiency of individual LED chips.
+            </p>
+          </div>
+
+          <div class="ppfd-field">
+            <label for="area" class="ppfd-label">
+              Illuminated growing area (m²)
+            </label>
+            <input id="area"
+                   type="number"
+                   min="0.01"
+                   step="any"
+                   value="1">
+          </div>
+
+          <div class="ppfd-field">
+            <label for="share" class="ppfd-label">
+              Share of light reaching the growing area (%)
+            </label>
+            <input id="share"
+                   type="number"
+                   min="1"
+                   max="100"
+                   step="any"
+                   value="100">
+            <p class="ppfd-help">
+              100% is a theoretical ideal. If you do not know the
+              actual share, treat the result as an upper estimate.
+            </p>
+          </div>
+
+          <div class="ppfd-field">
+            <label for="estimateHours" class="ppfd-label">
+              Lighting time (hours)
+            </label>
+            <input id="estimateHours"
+                   type="number"
+                   min="0.1"
+                   max="24"
+                   step="any"
+                   value="18">
+          </div>
+        </div>
+
+        <!-- Required wattage panel -->
+
+        <div id="wattPanel"
+             class="ppfd-form ppfd-span-2 ppfd-hidden">
+
+          <div class="ppfd-field">
+            <label for="wattPhase" class="ppfd-label">
+              Cannabis growth phase
+            </label>
+
+            <select id="wattPhase">
+              <option value="seedling">
+                Seedling (10–16 mol/m²/day)
+              </option>
+              <option value="veg" selected>
+                Vegetative growth (20–40 mol/m²/day)
+              </option>
+              <option value="flower">
+                Flowering (30–50 mol/m²/day)
+              </option>
+            </select>
+          </div>
+
+          <div class="ppfd-field">
+            <label for="wattHours" class="ppfd-label">
+              Lighting time (hours)
+            </label>
+            <input id="wattHours"
+                   type="number"
+                   min="0.1"
+                   max="24"
+                   step="any"
+                   value="18">
+          </div>
+
+          <div class="ppfd-field">
+            <label for="wattPpe" class="ppfd-label">
+              Fixture efficacy (µmol/J)
+            </label>
+            <input id="wattPpe"
+                   type="number"
+                   min="0.01"
+                   step="any"
+                   value="2.5">
+            <p class="ppfd-help">
+              Use the PPE value of the complete light fixture.
+            </p>
+          </div>
+
+          <div class="ppfd-field">
+            <label for="wattArea" class="ppfd-label">
+              Illuminated growing area (m²)
+            </label>
+            <input id="wattArea"
+                   type="number"
+                   min="0.01"
+                   step="any"
+                   value="1">
+          </div>
+
+          <div class="ppfd-field ppfd-span-2">
+            <label for="wattShare" class="ppfd-label">
+              Share of light reaching the growing area (%)
+            </label>
+            <input id="wattShare"
+                   type="number"
+                   min="1"
+                   max="100"
+                   step="any"
+                   value="100">
+            <p class="ppfd-help">
+              100% is a theoretical ideal. The calculated power is
+              then a theoretical minimum, not a guarantee of the
+              PPFD that will actually be achieved.
+            </p>
+          </div>
+        </div>
+
+        <div class="ppfd-span-2">
+          <button id="calculateButton"
+                  class="ppfd-button"
+                  type="button">
+            Calculate
+          </button>
+        </div>
+
+        <div id="result"
+             class="ppfd-result ppfd-span-2"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true">
+          Your result will appear here.
+        </div>
+
+      </div>
+
+      <div class="ppfd-disclaimer">
+        <strong>Important:</strong>
+        These calculations provide estimates and do not replace
+        PPFD measurements across the growing area. Calculations
+        based on light power, PPE and area assume a simplified,
+        uniform light distribution. Actual values depend on factors
+        such as the reflector, beam angle, mounting height, room
+        geometry and light distribution.
+
+        Whenever possible, use a PPFD map or quantum sensor and
+        calculate an average across the entire growing area.
+        Natural daylight is not automatically included in this
+        calculator.
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = id => document.getElementById(id);
+
+      const phaseRanges = {
+        seedling: {
+          min: 10,
+          max: 16,
+          label: "Seedling"
+        },
+        veg: {
+          min: 20,
+          max: 40,
+          label: "Vegetative growth"
+        },
+        flower: {
+          min: 30,
+          max: 50,
+          label: "Flowering"
+        }
+      };
+
+      const format = (value, decimals = 1) =>
+        Number(value).toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+
+      const getValue = id => {
+        const input = $(id);
+        const number = Number(input.value);
+
+        return input.value.trim() === "" || !Number.isFinite(number)
+          ? NaN
+          : number;
+      };
+
+      const isValid = (number, min, max = Infinity) =>
+        Number.isFinite(number) &&
+        number >= min &&
+        number <= max;
+
+      const getMode = () =>
+        document.querySelector(".ppfd-mode-button.active").dataset.mode;
+
+      function showError(message) {
+        $("result").textContent = message;
+      }
+
+      function showResult(headline, detail = "", note = "") {
+        const result = $("result");
+        result.replaceChildren();
+
+        const strong = document.createElement("strong");
+        strong.textContent = headline;
+        result.appendChild(strong);
+
+        if (detail) {
+          const span = document.createElement("span");
+          span.className = "secondary";
+          span.textContent = detail;
+          result.appendChild(span);
+        }
+
+        if (note) {
+          const noteElement = document.createElement("span");
+          noteElement.className = "result-note";
+          noteElement.textContent = note;
+          result.appendChild(noteElement);
+        }
+      }
+
+      function updatePanels() {
+        const mode = getMode();
+
+        $("dliPanel").classList.toggle("ppfd-hidden", mode !== "dli");
+        $("estimatePanel").classList.toggle("ppfd-hidden", mode !== "estimate");
+        $("wattPanel").classList.toggle("ppfd-hidden", mode !== "watt");
+
+        calculate();
+      }
+
+      function updateDliFields() {
+        const mode = $("dliMode").value;
+
+        $("dliHoursField").classList.toggle("ppfd-hidden", mode !== "dli");
+        $("targetDliField").classList.toggle("ppfd-hidden", mode !== "hours");
+
+        $("targetDli").disabled = mode !== "hours";
+        $("dliHours").disabled = mode !== "dli";
+
+        calculate();
+      }
+
+      /* Main mode selection */
+
+      document.querySelectorAll(".ppfd-mode-button").forEach(button => {
+        button.addEventListener("click", function () {
+          document.querySelectorAll(".ppfd-mode-button").forEach(btn => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          });
+
+          this.classList.add("active");
+          this.setAttribute("aria-pressed", "true");
+
+          updatePanels();
+        });
+      });
+
+      /* DLI phase selection */
+
+      $("phaseDli").addEventListener("change", function () {
+        const phase = phaseRanges[this.value];
+
+        if (phase) {
+          $("targetDli").value = ((phase.min + phase.max) / 2).toFixed(1);
+          $("dliMode").value = "hours";
+          updateDliFields();
+        }
+      });
+
+      /* Required wattage phase selection */
+
+      $("wattPhase").addEventListener("change", function () {
+        $("wattHours").value =
+          this.value === "flower" ? "12" : "18";
+
+        calculate();
+      });
+
+      $("dliMode").addEventListener("change", updateDliFields);
+      $("calculateButton").addEventListener("click", calculate);
+
+      /* Calculation functions */
+
+      function calculate() {
+        const mode = getMode();
+
+        /* PPFD and DLI */
+
+        if (mode === "dli") {
+          const ppfd = getValue("dliPpfd");
+
+          if (!isValid(ppfd, 0.1)) {
+            showError("Please enter a valid PPFD value greater than 0.");
+            return;
+          }
+
+          if ($("dliMode").value === "dli") {
+            const hours = getValue("dliHours");
+
+            if (!isValid(hours, 0.1, 24)) {
+              showError("Please enter a lighting time between 0.1 and 24 hours.");
+              return;
+            }
+
+            const dli = ppfd * hours * 0.0036;
+
+            showResult(
+              "DLI: " + format(dli, 2) + " mol/m²/day",
+              "Calculation: " + format(ppfd, 1) +
+              " µmol/m²/s × " + format(hours, 2) +
+              " hours × 0.0036"
+            );
+          } else {
+            const target = getValue("targetDli");
+
+            if (!isValid(target, 0.1)) {
+              showError("Please enter a valid target DLI greater than 0.");
+              return;
+            }
+
+            const hours = target / (ppfd * 0.0036);
+
+            if (hours > 24) {
+              showResult(
+                "Required lighting time: " + format(hours, 2) + " hours",
+                "This exceeds 24 hours per day. The target DLI cannot be reached within one day at this PPFD level."
+              );
+              return;
+            }
+
+            showResult(
+              "Required lighting time: " + format(hours, 2) + " hours",
+              "To achieve a DLI of " + format(target, 2) +
+              " mol/m²/day at " + format(ppfd, 1) +
+              " µmol/m²/s."
+            );
+          }
+
+          return;
+        }
+
+        /* Estimate PPFD from light power */
+
+        if (mode === "estimate") {
+          const watts = getValue("lampWatts");
+          const count = getValue("lampCount");
+          const ppe = getValue("ppe");
+          const area = getValue("area");
+          const share = getValue("share");
+          const hours = getValue("estimateHours");
+
+          if (
+            !isValid(watts, 0.1) ||
+            !isValid(count, 1) ||
+            !Number.isInteger(count) ||
+            !isValid(ppe, 0.01) ||
+            !isValid(area, 0.01) ||
+            !isValid(share, 1, 100) ||
+            !isValid(hours, 0.1, 24)
+          ) {
+            showError(
+              "Please check your inputs. Power, number of lights, PPE and area must be greater than 0. The light share must be between 1 and 100%, and lighting time between 0.1 and 24 hours."
+            );
+            return;
+          }
+
+          const totalWatts = watts * count;
+          const ppf = totalWatts * ppe;
+          const ppfd = ppf * (share / 100) / area;
+          const dli = ppfd * hours * 0.0036;
+
+          const note = share === 100
+            ? "At 100% light share, this is a theoretical ideal and should be treated as an upper estimate."
+            : "The selected light share is an assumption. The result is an estimate, not a measured PPFD value.";
+
+          showResult(
+            "Estimated PPFD: " + format(ppfd, 1) + " µmol/m²/s",
+            "Total power: " + format(totalWatts, 1) +
+            " W | PPF: " + format(ppf, 1) +
+            " µmol/s | Estimated DLI: " + format(dli, 2) +
+            " mol/m²/day at " + format(hours, 1) + " hours.",
+            note
+          );
+
+          return;
+        }
+
+        /* Calculate required light power */
+
+        if (mode === "watt") {
+          const phase = phaseRanges[$("wattPhase").value];
+          const hours = getValue("wattHours");
+          const ppe = getValue("wattPpe");
+          const area = getValue("wattArea");
+          const share = getValue("wattShare");
+
+          if (
+            !phase ||
+            !isValid(hours, 0.1, 24) ||
+            !isValid(ppe, 0.01) ||
+            !isValid(area, 0.01) ||
+            !isValid(share, 1, 100)
+          ) {
+            showError(
+              "Please check your inputs. PPE and area must be greater than 0. The light share must be between 1 and 100%, and lighting time between 0.1 and 24 hours."
+            );
+            return;
+          }
+
+          const ppfdMin = phase.min / (hours * 0.0036);
+          const ppfdMax = phase.max / (hours * 0.0036);
+
+          const wattsMin =
+            ppfdMin * area / (ppe * (share / 100));
+
+          const wattsMax =
+            ppfdMax * area / (ppe * (share / 100));
+
+          const note = share === 100
+            ? "At 100% light share, the calculated power is a theoretical minimum."
+            : "The calculation depends on the assumed share of light reaching the growing area.";
+
+          showResult(
+            "Required power: " + format(wattsMin, 0) +
+            " to " + format(wattsMax, 0) + " W",
+            "For " + phase.label + ", the target PPFD range at " +
+            format(hours, 1) + " hours of lighting is " +
+            format(ppfdMin, 0) + " to " + format(ppfdMax, 0) +
+            " µmol/m²/s. Calculated using " + format(ppe, 2) +
+            " µmol/J and a " + format(share, 0) + "% light share.",
+            note
+          );
+        }
+      }
+
+      /* Automatic recalculation when inputs change */
+
+      document.querySelectorAll("input, select").forEach(element => {
+        element.addEventListener("input", calculate);
+        element.addEventListener("change", calculate);
+      });
+
+      updatePanels();
+    })();
+  </script>
+</body>
+</html>
