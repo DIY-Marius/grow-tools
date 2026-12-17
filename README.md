@@ -19,8 +19,8 @@ Our goal is to provide useful, accessible and easy-to-use calculators for grower
 | Tool | Description | Status |
 |---|---|---|
 | DLI Calculator | Calculate DLI, PPFD and lighting duration | Available |
+| Lux to PPFD Calculator | Convert illuminance in lux to PPFD using spectrum-specific conversion factors | Available |
 | PPFD Calculator | Dedicated PPFD calculations | Planned |
-| Lux Calculator | Convert and calculate lighting values | Planned |
 | Watt per Square Meter Calculator | Calculate lighting power density | Planned |
 
 ### Ventilation Calculators
@@ -84,6 +84,50 @@ Formula:
 - Accessible form controls and result messages
 - English interface
 - Runs directly in a modern web browser
+
+---
+
+## Lux to PPFD Calculator
+
+The **Lux to PPFD Calculator** converts illuminance measured in lux into photosynthetic photon flux density (PPFD).
+
+**[Open the English Lux to PPFD Calculator](https://diy-marius.github.io/grow-tools/lighting/lux-to-ppfd-calculator/)**
+
+**[Visit the original German Lux to PPFD Calculator at Cannabis-Beleuchtung.de](https://www.cannabis-beleuchtung.de/rechner/lux-in-ppfd)**
+
+The calculator provides approximate conversion factors for different light sources and spectra.
+
+### Calculation Formula
+
+`PPFD = Lux × K`
+
+Where:
+
+- **Lux** is the measured illuminance.
+- **K** is the conversion factor for the selected light source or spectrum.
+- **PPFD** is expressed in µmol/m²/s.
+
+### Supported Light Sources
+
+The calculator includes approximate conversion factors for:
+
+- Sunlight and full-spectrum LEDs
+- Warm, neutral and cool white LEDs
+- Red-dominant and blue-dominant LEDs
+- Blurple LEDs
+- HPS / DE-HPS
+- CMH / LEC
+- Metal halide
+- Fluorescent / CFL
+- Mixed spectra
+
+Users can also enter a custom conversion factor.
+
+### Important Notes
+
+Lux and PPFD measure different properties of light. The conversion factor depends on the actual light spectrum, which means that no universal lux-to-PPFD conversion factor exists.
+
+For more precise results, a calibrated PAR / quantum sensor is recommended.
 
 ---
 
@@ -166,8 +210,10 @@ grow-tools/
 │   ├── dli-calculator/
 │   │   └── index.html
 │   │
+│   ├── lux-to-ppfd-calculator/
+│   │   └── index.html
+│   │
 │   ├── ppfd-calculator/
-│   ├── lux-calculator/
 │   └── watt-per-m2/
 │
 ├── ventilation/
